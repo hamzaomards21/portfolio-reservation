@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ isEdit ? 'Edit project' : 'New project' }}{% endblock %}
+
+{% block body %}
+<section class="px-6 py-12">
+    <div class="mx-auto max-w-3xl rounded-3xl border border-gray-200 bg-white p-10 shadow-xl">
+        <div class="mb-8">
+            <p class="text-sm font-semibold uppercase tracking-wide text-blue-600">{{ isEdit ? 'Update' : 'Create' }}</p>
+            <h1 class="text-3xl font-bold text-gray-900">{{ isEdit ? 'Edit project' : 'Create a new project' }}</h1>
+        </div>
+
+        {{ form_start(form, {attr: {class: 'space-y-6'}}) }}
+            <div>
+                {{ form_label(form.title, null, {label_attr: {class: 'block text-sm font-medium text-gray-700'}}) }}
+                {{ form_widget(form.title, {attr: {class: 'mt-1 w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500'}}) }}
+                {{ form_errors(form.title) }}
+            </div>
+            <div>
+                {{ form_label(form.description, null, {label_attr: {class: 'block text-sm font-medium text-gray-700'}}) }}
+                {{ form_widget(form.description, {attr: {class: 'mt-1 w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500'}}) }}
+                {{ form_errors(form.description) }}
+            </div>
+            <div>
+                {{ form_label(form.image, null, {label_attr: {class: 'block text-sm font-medium text-gray-700'}}) }}
+                {{ form_widget(form.image, {attr: {class: 'mt-1 w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500'}}) }}
+                {{ form_errors(form.image) }}
+                <p class="mt-1 text-xs text-gray-500">Store files under <code>public/uploads</code> and reference e.g. <code>uploads/cover.jpg</code>.</p>
+            </div>
+            <div>
+                {{ form_label(form.createdAt, null, {label_attr: {class: 'block text-sm font-medium text-gray-700'}}) }}
+                {{ form_widget(form.createdAt, {attr: {class: 'mt-1 w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500'}}) }}
+                {{ form_errors(form.createdAt) }}
+            </div>
+            <div class="flex items-center justify-between">
+                <a href="{{ path('admin_project_index') }}" class="text-sm font-semibold text-gray-600 hover:text-gray-900">← Back to list</a>
+                <button type="submit" class="rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white shadow-lg shadow-blue-600/40 hover:bg-blue-500">
+                    {{ isEdit ? 'Save changes' : 'Create project' }}
+                </button>
+            </div>
+        {{ form_end(form) }}
+    </div>
+</section>
+{% endblock %}
+

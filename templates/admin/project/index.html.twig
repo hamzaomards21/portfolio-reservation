@@ -1,0 +1,59 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Manage Projects{% endblock %}
+
+{% block body %}
+<section class="px-6 py-10">
+    <div class="mx-auto max-w-6xl space-y-8">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+                <p class="text-sm font-semibold uppercase tracking-wide text-blue-600">Projects</p>
+                <h1 class="text-3xl font-bold text-gray-900">Manage portfolio</h1>
+            </div>
+            <a href="{{ path('admin_project_new') }}" class="rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/40 hover:bg-blue-500">
+                + New project
+            </a>
+        </div>
+
+        <div class="overflow-x-auto rounded-3xl border border-gray-200 bg-white shadow-sm">
+            <table class="min-w-full divide-y divide-gray-200 text-sm">
+                <thead class="bg-gray-50 text-left uppercase text-xs text-gray-500">
+                    <tr>
+                        <th class="px-6 py-4">Title</th>
+                        <th class="px-6 py-4">Created</th>
+                        <th class="px-6 py-4">Reservations</th>
+                        <th class="px-6 py-4"></th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100">
+                    {% for project in projects %}
+                        <tr>
+                            <td class="px-6 py-4">
+                                <p class="font-semibold text-gray-900">{{ project.title }}</p>
+                                <p class="text-xs text-gray-500">{{ project.description|u.truncate(80, '...') }}</p>
+                            </td>
+                            <td class="px-6 py-4 text-gray-600">{{ project.createdAt|date('M d, Y') }}</td>
+                            <td class="px-6 py-4 text-gray-600">{{ project.reservations|length }}</td>
+                            <td class="px-6 py-4 text-right">
+                                <div class="inline-flex gap-2">
+                                    <a href="{{ path('project_show', {id: project.id}) }}" class="text-sm font-semibold text-blue-600 hover:text-blue-500">View</a>
+                                    <a href="{{ path('admin_project_edit', {id: project.id}) }}" class="text-sm font-semibold text-gray-700 hover:text-gray-900">Edit</a>
+                                    <form method="post" action="{{ path('admin_project_delete', {id: project.id}) }}" onsubmit="return confirm('Delete this project?');">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('delete_project_' ~ project.id) }}">
+                                        <button type="submit" class="text-sm font-semibold text-red-600 hover:text-red-500">Delete</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="4" class="px-6 py-8 text-center text-gray-500">No projects yet.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+{% endblock %}
+

@@ -1,0 +1,28 @@
+<header class="sticky top-0 z-30 border-b border-gray-200 bg-white/90 backdrop-blur">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+        <a href="{{ path('app_home') }}" class="flex items-center gap-2 text-lg font-semibold text-gray-900">
+            <span class="inline-flex size-10 items-center justify-center rounded-full bg-blue-600 text-white">PR</span>
+            Portfolio Reservation
+        </a>
+        <nav class="flex items-center gap-4 text-sm font-semibold text-gray-600">
+            <a href="{{ path('project_index') }}" class="hover:text-blue-600">Projects</a>
+            <a href="{{ path('app_home') }}#projects" class="hover:text-blue-600">Reserve</a>
+            {% if app.user %}
+                {% if 'ROLE_ADMIN' in app.user.roles %}
+                    <a href="{{ path('admin_dashboard') }}" class="hover:text-blue-600">Admin</a>
+                {% endif %}
+                <a href="{{ path('app_logout') }}" class="rounded-lg border border-gray-300 px-4 py-2 text-gray-700 hover:border-gray-400">
+                    Logout
+                </a>
+            {% else %}
+                <a href="{{ path('app_login') }}" class="rounded-lg border border-gray-300 px-4 py-2 text-gray-700 hover:border-gray-400">
+                    Sign in
+                </a>
+                <a href="{{ path('app_register') }}" class="rounded-lg bg-blue-600 px-4 py-2 text-white hover:bg-blue-500">
+                    Get started
+                </a>
+            {% endif %}
+        </nav>
+    </div>
+</header>
+

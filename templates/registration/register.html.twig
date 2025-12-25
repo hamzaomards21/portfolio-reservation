@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Register{% endblock %}
+
+{% block body %}
+  <div class="max-w-xl mx-auto py-12 px-4">
+    {% if db_error %}
+      <div class="mb-6 rounded-lg bg-red-50 p-4 text-sm text-red-700">
+        {{ db_error }}
+      </div>
+    {% endif %}
+
+    <h1 class="text-2xl font-bold mb-4">Create an account</h1>
+
+    {{ form_errors(registrationForm) }}
+
+    {{ form_start(registrationForm) }}
+      {{ form_widget(registrationForm) }}
+      <div class="mt-4">
+        <button type="submit" class="rounded bg-blue-600 px-4 py-2 text-white">Register</button>
+      </div>
+    {{ form_end(registrationForm) }}
+
+    <p class="mt-4 text-sm">
+      Already have an account? <a href="{{ path('app_login') }}" class="text-blue-600">Log in</a>
+    </p>
+  </div>
+{% endblock %}

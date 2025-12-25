@@ -1,0 +1,59 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ project.title }}{% endblock %}
+
+{% block body %}
+<section class="px-6 py-16">
+    <div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+            <p class="text-sm font-semibold uppercase tracking-wide text-blue-600">Project detail</p>
+            <h1 class="text-3xl font-bold text-gray-900">{{ project.title }}</h1>
+            <p class="mt-2 text-gray-500">Published on {{ project.createdAt|date('F d, Y') }}</p>
+        </div>
+        <div class="flex gap-3">
+            <a href="{{ path('reservation_new', {id: project.id}) }}" class="rounded-lg bg-blue-600 px-6 py-3 text-white shadow-lg shadow-blue-600/40 transition hover:bg-blue-500">
+                Book this project
+            </a>
+            <a href="{{ path('project_index') }}" class="rounded-lg border border-gray-300 px-6 py-3 font-semibold text-gray-700 hover:border-gray-400">
+                Back to list
+            </a>
+        </div>
+    </div>
+
+    <div class="grid gap-8 lg:grid-cols-3">
+        <div class="lg:col-span-2 space-y-6">
+            <div class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow">
+                {% if project.image %}
+                    <img src="{{ asset(project.image) }}" alt="{{ project.title }}" class="h-80 w-full object-cover">
+                {% else %}
+                    <div class="flex h-80 items-center justify-center bg-gray-100 text-gray-400">No image available</div>
+                {% endif %}
+                <div class="p-8 text-gray-700 leading-relaxed">
+                    {{ project.description|nl2br }}
+                </div>
+            </div>
+        </div>
+        <aside class="space-y-6">
+            <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow">
+                <h2 class="text-lg font-semibold text-gray-900">Why book this project?</h2>
+                <ul class="mt-4 space-y-3 text-sm text-gray-600">
+                    <li>• Tailored creative services</li>
+                    <li>• Flexible scheduling</li>
+                    <li>• Direct collaboration with the team</li>
+                </ul>
+                <a href="{{ path('reservation_new', {id: project.id}) }}" class="mt-6 block rounded-lg bg-blue-600 px-4 py-3 text-center font-semibold text-white hover:bg-blue-500">
+                    Reserve a slot
+                </a>
+            </div>
+            <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow">
+                <h3 class="text-lg font-semibold text-gray-900">Need help?</h3>
+                <p class="mt-2 text-sm text-gray-600">Contact our team and we’ll walk you through the reservation process.</p>
+                <a href="mailto:hello@example.com" class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-blue-600 hover:text-blue-500">
+                    hello@example.com →
+                </a>
+            </div>
+        </aside>
+    </div>
+</section>
+{% endblock %}
+

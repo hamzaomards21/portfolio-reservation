@@ -1,0 +1,44 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Reserve {{ project.title }}{% endblock %}
+
+{% block body %}
+<section class="px-6 py-16">
+    <div class="mx-auto max-w-3xl rounded-3xl border border-gray-200 bg-white p-10 shadow-xl">
+        <div class="mb-8 text-center">
+            <p class="text-sm font-semibold uppercase tracking-wide text-blue-600">Reservation</p>
+            <h1 class="mt-2 text-3xl font-bold text-gray-900">Reserve "{{ project.title }}"</h1>
+            <p class="mt-2 text-gray-600">Choose a date and share any context so we can prepare the best experience.</p>
+        </div>
+
+        {{ form_start(reservationForm, {attr: {class: 'space-y-6'}}) }}
+            <div>
+                {{ form_label(reservationForm.date, null, {label_attr: {class: 'block text-sm font-medium text-gray-700'}}) }}
+                {{ form_widget(reservationForm.date, {
+                    attr: {class: 'mt-1 w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500'}
+                }) }}
+                {{ form_errors(reservationForm.date) }}
+            </div>
+            <div>
+                {{ form_label(reservationForm.message, null, {label_attr: {class: 'block text-sm font-medium text-gray-700'}}) }}
+                {{ form_widget(reservationForm.message, {
+                    attr: {class: 'mt-1 w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500'}
+                }) }}
+                {{ form_errors(reservationForm.message) }}
+            </div>
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <p class="text-sm text-gray-600">Status will be set to <span class="font-semibold text-yellow-600">pending</span> until approved.</p>
+                <button type="submit" class="rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white shadow-lg shadow-blue-600/40 transition hover:bg-blue-500">
+                    Submit reservation
+                </button>
+            </div>
+        {{ form_end(reservationForm) }}
+
+        <p class="mt-6 text-center text-sm text-gray-600">
+            Not ready yet?
+            <a href="{{ path('project_show', {id: project.id}) }}" class="font-semibold text-blue-600 hover:text-blue-500">Back to project</a>
+        </p>
+    </div>
+</section>
+{% endblock %}
+
